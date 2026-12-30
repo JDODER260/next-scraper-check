@@ -19,16 +19,21 @@ export const BROWSER = {
 };
 export const CSP = "default-src 'self'; script-src 'self' 'unsafe-inline'";
 
-// The package itself, laid down where npm would put it.
-const installed = join(here, ".sites/node_modules/next-scraper-check");
-rmSync(installed, { recursive: true, force: true });
-for (const part of ["dist", "package.json"]) cpSync(join(here, "..", part), join(installed, part), { recursive: true });
+// What an answer is.
+export const asksIn = (answer) => answer.status === 403 && answer.text.includes('class="cf-turnstile"');
+export const good = (next, why = "cloud") => ({ "cf-turnstile-response": "good", next, why });
+// They passed: a page that goes on by itself, and where to.
+export const goesOnTo = (answer) => (answer.status === 200 ? /http-equiv="refresh" content="0;url=([^"]*)"/.exec(answer.text)?.[1] : `status ${answer.status}`);
+export const cookieOf = (answer) => ({ cookie: answer.headers["set-cookie"][0].split(";")[0] });
 
 /** A copy of the site, with its own next.config and with proxy.ts or middleware.ts. */
 export async function build(name, config) {
   const folder = join(here, ".sites", name);
   rmSync(folder, { recursive: true, force: true });
   cpSync(join(here, "site"), folder, { recursive: true });
+  // The package itself, laid down where npm would put it.
+  const installed = join(folder, "node_modules/next-scraper-check");
+  for (const part of ["dist", "package.json"]) cpSync(join(here, "..", part), join(installed, part), { recursive: true });
   const matcher = '["/((?!_next/static|_next/image|favicon.ico).*)"]';
   if (has16) writeFileSync(join(folder, "proxy.ts"), `import { guard } from "./guard";\nexport const proxy = guard;\nexport const config = { matcher: ${matcher} };\n`);
   else writeFileSync(join(folder, "middleware.ts"), `import { guard } from "./guard";\nexport const middleware = guard;\nexport const config = { runtime: "nodejs", matcher: ${matcher} };\n`);

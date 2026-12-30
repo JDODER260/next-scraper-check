@@ -6,6 +6,6 @@ Thank you! Was a person asked for nothing, or did a scraper get in? Open an issu
 [django-scraper-check](https://jdoder260.github.io/django-scraper-check/contributing/) or, for Node.js, [scraper-check](https://github.com/JDODER260/scraper-check-js).
 This package only holds what is different in Next.js.
 
-**The code** is in `src/`: `npm install`, then `npm test`. It builds two real Next.js sites from `tests/site` and starts them, which takes about half a minute.
+**The code** is in `src/`: `npm install`, then `npm test`. It builds two real Next.js sites from `tests/site` and starts them, one beside the other.
 
 What you send in is under the project's [MIT licence](LICENSE), and must be yours to give.

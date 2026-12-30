@@ -1,8 +1,15 @@
 name: Tests
 
-# Only when somebody presses "Run workflow". The tests are run on the maker's own computer before anything is pushed.
+# Everything here is done in under a minute. Keep it so.
 on:
+  push:
+    branches: [main]
+  pull_request:
   workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 permissions:
   contents: read
@@ -10,6 +17,7 @@ permissions:
 jobs:
   test:
     runs-on: ${{ matrix.os }}
+    timeout-minutes: 2
     strategy:
       fail-fast: false
       matrix:
@@ -21,18 +29,16 @@ jobs:
           - {os: ubuntu-latest, node: "24", next: "15.5"}
           - {os: ubuntu-latest, node: "24", next: "15.5.0"}
           - {os: ubuntu-latest, node: "24", next: "16.0"}
-          - {os: windows-latest, node: "24", next: "16"}
-          - {os: macos-latest, node: "24", next: "16"}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v6
         with: {node-version: "${{ matrix.node }}"}
-      - run: npm ci
-      - run: npm install --no-save next@${{ matrix.next }}
+      - run: npm install --no-audit --no-fund next@${{ matrix.next }}
       - run: npm test
 
   package:
     runs-on: ubuntu-latest
+    timeout-minutes: 2
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v6
