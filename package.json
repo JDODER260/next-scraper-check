@@ -1,0 +1,77 @@
+{
+  "name": "next-scraper-check",
+  "version": "0.1.0",
+  "description": "An \"Are you human?\" page for the visitors of your Next.js site who look like scrapers and AI crawlers, and only for them.",
+  "keywords": [
+    "next",
+    "nextjs",
+    "next.js",
+    "scraper",
+    "bot",
+    "bot-detection",
+    "ai-crawler",
+    "gptbot",
+    "turnstile",
+    "hcaptcha",
+    "recaptcha",
+    "captcha",
+    "proxy",
+    "middleware",
+    "rate-limit"
+  ],
+  "license": "MIT",
+  "author": "JDODER260",
+  "homepage": "https://github.com/JDODER260/next-scraper-check#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/JDODER260/next-scraper-check.git"
+  },
+  "bugs": {
+    "url": "https://github.com/JDODER260/next-scraper-check/issues"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/cjs/index.js",
+  "module": "./dist/esm/index.js",
+  "types": "./dist/cjs/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/esm/index.d.ts",
+        "default": "./dist/esm/index.js"
+      },
+      "require": {
+        "types": "./dist/cjs/index.d.ts",
+        "default": "./dist/cjs/index.js"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "CHANGELOG.md",
+    "DISCLAIMER.md"
+  ],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "npm run build && node --test tests/*.test.mjs",
+    "prepack": "npm run build"
+  },
+  "dependencies": {
+    "scraper-check": "^0.1.0"
+  },
+  "peerDependencies": {
+    "next": ">=15.5"
+  },
+  "devDependencies": {
+    "@types/node": "^20.19.43",
+    "@types/react": "^19.3.4",
+    "next": "^16.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "typescript": "^6.0.3"
+  }
+}

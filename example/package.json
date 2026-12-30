@@ -1,0 +1,12 @@
+{
+  "name": "next-scraper-check-example",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "lists": "scraper-check --lists-file addresses.bin update-lists",
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start -H 127.0.0.1"
+  },
+  "dependencies": { "next": "^16.5.3", "next-scraper-check": "^0.1.0", "react": "^19.0.0", "react-dom": "^19.0.0", "scraper-check": "^0.1.0" }
+}
